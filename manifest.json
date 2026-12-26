@@ -1,8 +1,8 @@
 {
   "id": "shared-vault",
   "name": "Shared Vault",
-  "version": "0.2.0",
-  "minAppVersion": "1.5.0",
+  "version": "0.2.1",
+  "minAppVersion": "1.16.2",
   "description": "Serverless, conflict-free collaboration layer for shared vaults.",
   "author": "fangface",
   "authorUrl": "https://github.com/fangface-hub",
