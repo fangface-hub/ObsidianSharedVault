@@ -1,4 +1,4 @@
-import { PluginSettingTab, Setting, type SettingDefinitionItem } from "obsidian";
+import { PluginSettingTab, type SettingDefinitionItem } from "obsidian";
 import { DEFAULT_SETTINGS } from "./shared-vault-config";
 import type SharedVaultPlugin from "./shared-vault-plugin";
 import type { SharedVaultSettingKey, SharedVaultSettings } from "./shared-vault-types";
@@ -8,42 +8,6 @@ export class SharedVaultSettingTab extends PluginSettingTab {
 
   constructor(app: SharedVaultPlugin["app"], private readonly plugin: SharedVaultPlugin) {
     super(app, plugin);
-  }
-
-  display(): void {
-    this.draftSettings = { ...this.plugin.settings };
-    const { containerEl } = this;
-    containerEl.empty();
-
-    new Setting(containerEl)
-      .setName("Auto sync interval")
-      .setDesc("Interval in seconds for rescanning operation-cache.")
-      .addText((text) => {
-        text
-          .setPlaceholder(String(DEFAULT_SETTINGS.autoSyncIntervalSec))
-          .setValue(String(this.getDraftSettings().autoSyncIntervalSec))
-          .onChange((value) => {
-            const parsed = Number.parseInt(value, 10);
-            this.getDraftSettings().autoSyncIntervalSec = Number.isFinite(parsed) && parsed > 0
-              ? parsed
-              : DEFAULT_SETTINGS.autoSyncIntervalSec;
-          });
-      });
-
-    new Setting(containerEl)
-      .setName("Cache ttl days")
-      .setDesc("Number of days before inactive nodes are evicted.")
-      .addText((text) => {
-        text
-          .setPlaceholder(String(DEFAULT_SETTINGS.cacheTtlDays))
-          .setValue(String(this.getDraftSettings().cacheTtlDays))
-          .onChange((value) => {
-            const parsed = Number.parseInt(value, 10);
-            this.getDraftSettings().cacheTtlDays = Number.isFinite(parsed) && parsed > 0
-              ? parsed
-              : DEFAULT_SETTINGS.cacheTtlDays;
-          });
-      });
   }
 
   hide(): void {
